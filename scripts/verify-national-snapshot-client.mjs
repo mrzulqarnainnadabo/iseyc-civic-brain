@@ -309,6 +309,27 @@ const reservesResult = await fetchNationalSnapshots('gross external reserves Nig
 assert.equal(reservesResult.status, 'ready');
 assert.ok(reservesResult.observations.some((item) => item.id === cbnReserves.id && item.value === 54.02));
 
+const emptyBody = { ...sourceBody, status: 'empty', observations: [], catalogOnlySources: [], reconciliationNotes: [] };
+const emptyResult = await fetchNationalSnapshots('health', async () => response(emptyBody));
+assert.equal(emptyResult.status, 'empty');
+assert.equal(emptyResult.observations.length, 0);
+assert.equal(emptyResult.catalogOnlySources.length, 0);
+
+const unavailable = await fetchNationalSnapshots('health', async () => { throw new Error('service unavailable'); });
+assert.equal(unavailable.status, 'unavailable');
+assert.equal(unavailable.observations.length, 0);
+assert.match(unavailable.limitations.join(' '), /No substitute values are used/i);
+
+const partialBody = { ...sourceBody, observations: [healthSpend, { ...healthSpend, id: 'untrusted-extra', sourceUrl: 'https://evil.example/fake' }] };
+const partial = await fetchNationalSnapshots('health', async () => response(partialBody));
+assert.equal(partial.status, 'partial');
+assert.equal(partial.observations.length, 1);
+assert.equal(partial.invalidCount, 1);
+
+const malformed = await fetchNationalSnapshots('health', async () => ({ ok: true, status: 200, text: async () => 'not-json' }));
+assert.equal(malformed.status, 'invalid');
+assert.equal(malformed.observations.length, 0);
+
 let called = false;
 const skipped = await fetchNationalSnapshots('unrelated question', async () => { called = true; });
 assert.equal(skipped.status, 'skipped');
