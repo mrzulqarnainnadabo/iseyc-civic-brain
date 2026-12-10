@@ -152,7 +152,7 @@ const nbsCatalogue = {
 const nbsGdpCatalogue = {
   id: 'nbs-gdp-quarterly', title: 'NBS GDP catalogue', publisher: 'National Bureau of Statistics',
   url: 'https://microdata.nigerianstat.gov.ng/index.php/catalog/147/related-materials',
-  status: 'partial', note: 'Q3 2026 report listed 30 November; original NBS tables not yet extracted.',
+  status: 'partial', note: 'The inspected NBS catalogue page currently lists Q1 2026 as latest; the Ministry of Finance update reproduces Q3 2026 growth of 4.99%, but the direct NBS Q3 file has not been located there.',
   departments: ['civic'],
 };
 const cbnHeadline = {
@@ -161,7 +161,7 @@ const cbnHeadline = {
   measurementType: 'NBS headline CPI inflation reproduced in CBN MPC Communique No.165',
   geoLevel: 'national', geographicCoverage: 'Nigeria', sourceId: 'cbn-mpc-communique-165-nov-2026',
   sourceType: 'official_source', sourcePublisher: 'Central Bank of Nigeria · Monetary Policy Committee',
-  sourceUrl: 'https://www.cbn.gov.ng/Out/2026/CCD/MPC%20Communique%20No%20165%20of%20November%202026.pdf',
+  sourceUrl: 'https://www.cbn.gov.ng/Out/2026/CCD/MPC%20Communique%20No%20165%20of%20November%202026.pdf#page=3',
   sourceUpdateDate: '2026-11-24', departments: ['civic'],
   interpretation: 'CBN reports October headline inflation of 14.06%, down from 14.63% in September.',
   limitations: ['CBN reproduces NBS CPI data; NBS is the primary statistical publisher.', 'National year-on-year rate, not a household or local price measure.'],
@@ -175,7 +175,7 @@ const fmfGdp = {
   referencePeriod: 'Q3 2026', measurementType: 'NBS real GDP growth reproduced in Federal Ministry of Finance Nigeria Economic Update',
   geoLevel: 'national', geographicCoverage: 'Nigeria', sourceId: 'fmf-economic-update-2026-12-07',
   sourceType: 'official_source', sourcePublisher: 'Federal Ministry of Finance, Nigeria',
-  sourceUrl: 'https://www.finance.gov.ng/Nigeria%20Economic%20Update_HMFCME_7%20Dec%202026.pdf',
+  sourceUrl: 'https://www.finance.gov.ng/Nigeria%20Economic%20Update_HMFCME_7%20Dec%202026.pdf#page=8',
   sourceUpdateDate: '2026-12-07', departments: ['civic'],
   interpretation: 'The Ministry of Finance reports Q3 2026 real GDP growth of 4.99% year-on-year, attributing the figure to NBS.',
   limitations: ['Immediate source is the Ministry of Finance update, which reproduces NBS national accounts.', 'National aggregate, not a state or LGA growth rate.', 'Year-on-year real GDP growth, not quarter-on-quarter growth or a forecast.'],
