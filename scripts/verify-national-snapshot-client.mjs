@@ -37,6 +37,16 @@ const stateBudgetCoverage = {
   jurisdictions,
 };
 
+const imfGdp = {
+  id: 'imf-nga-real-gdp-growth-2024', title: 'Real GDP growth',
+  value: 3.4, unit: '% annual change', referencePeriod: '2024',
+  measurementType: 'IMF Article IV country report estimate',
+  geoLevel: 'national', geographicCoverage: 'Nigeria', sourceId: 'imf-article-iv-2026',
+  sourceType: 'official_source', sourcePublisher: 'International Monetary Fund',
+  sourceUrl: 'https://www.imf.org/en/news/articles/2026/06/09/pr26190-nigeria-imf-executive-board-concludes-2026-article-iv-consultation-with-nigeria',
+  departments: ['civic'], interpretation: 'National macroeconomic estimate from the IMF country review.',
+  limitations: ['This is an IMF-published estimate, not an NBS release.', 'National aggregate only.'],
+};
 const who = {
   id: 'who-nga-life-expectancy-male-2023', title: 'Life expectancy at birth, male',
   value: 61.4, unit: 'years', referencePeriod: '2023', measurementType: 'WHO estimate',
@@ -131,7 +141,7 @@ const wdiInternetUse = {
   value: 41.21, unit: '% of population', referencePeriod: '2024',
   measurementType: 'Individuals using the Internet from any location in the previous three months',
   geoLevel: 'national', geographicCoverage: 'Nigeria', sourceId: 'world-bank-wdi-internet-use-nigeria',
-  sourceType: 'published_research', sourcePublisher: 'World Bank / ITU World Development Indicators',
+  sourceType: 'official_source', sourcePublisher: 'World Bank / ITU World Development Indicators',
   sourceUrl: 'https://data.worldbank.org/indicator/IT.NET.USER.ZS?locations=NG',
   departments: ['software-technology', 'civic'],
   interpretation: 'Latest observed year in the series reviewed; not a 2026 measure.',
@@ -154,7 +164,7 @@ const sourceBody = {
   source: 'iseyc-observatory-curated-source-snapshots-v1',
   status: 'curated',
   checkedAt: '2026-11-12',
-  observations: [who, healthSpend, abiaBudget, kadunaSchool, anambraRevenue, agoraLagosIgr, budgitLagosIgr, nccBroadbandSubs, nccPenetration, wdiInternetUse],
+  observations: [who, healthSpend, abiaBudget, kadunaSchool, anambraRevenue, agoraLagosIgr, budgitLagosIgr, nccBroadbandSubs, nccPenetration, wdiInternetUse, imfGdp],
   catalogOnlySources: [ngfCatalogue, nbsCatalogue],
   reconciliationNotes: [
     { id: 'who-underfive-series-conflict', severity: 'high', title: 'WHO under-five mortality values are not reconciled', detail: 'Different WHO pages show materially different years and values; 59.5 is excluded.', action: 'Do not construct a trend until series are reconciled.' },
@@ -232,6 +242,10 @@ if (relatedWdi) {
   assert.notEqual(relatedWdi.unit, nccPenetration.unit);
   assert.match(relatedWdi.measurementType, /previous three months/i);
 }
+
+const imfResult = await fetchNationalSnapshots('GDP growth Nigeria', mock);
+assert.equal(imfResult.status, 'ready');
+assert.ok(imfResult.observations.some((item) => item.id === imfGdp.id && item.sourceType === 'official_source'));
 
 const internetUseResult = await fetchNationalSnapshots('internet use Nigeria', mock);
 assert.equal(internetUseResult.status, 'ready');
