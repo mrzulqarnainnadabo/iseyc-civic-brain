@@ -225,7 +225,7 @@ assert.match(requested, /api\/evidence\/source-snapshots/);
 const ministryGdp = {
   id: 'fmf-q3-2026-real-gdp-growth', title: 'Real GDP growth, Q3 2026',
   value: 4.99, unit: '% year-on-year', referencePeriod: 'Q3 2026',
-  measurementType: 'Quarterly real GDP growth, year-on-year, as reported by the Ministry of Finance citing NBS',
+  measurementType: 'Official national-accounts estimate: quarterly real GDP growth, year-on-year, reported by the Ministry of Finance citing NBS',
   geoLevel: 'national', geographicCoverage: 'Nigeria',
   sourceId: 'fmf-economic-update-2026-12-07', sourceType: 'official_source',
   sourcePublisher: 'Federal Ministry of Finance, Nigeria',
