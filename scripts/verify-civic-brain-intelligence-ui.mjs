@@ -53,9 +53,9 @@ const overviewApi = read("api/intelligence-overview.js");
 assert(overviewApi.includes("fetchNationalSnapshots"), "overview retrieves curated national source snapshots");
 assert(overviewApi.includes("nationalEvidence:"), "overview exposes source coverage and snapshot date");
 assert(overviewApi.includes("mandateSnapshot:"), "overview retains the published Civic Mandate aggregate");
-const overview = read("src/components/IntelligenceOverview.jsx");
-assert(overview.includes("Curated national evidence"), "overview presents national evidence separately from community records");
-assert(overview.includes("state portals located"), "overview exposes the actual state budget discovery boundary");
+const overviewComponent = read("src/components/IntelligenceOverview.jsx");
+assert(overviewComponent.includes("Curated national evidence"), "overview presents national evidence separately from community records");
+assert(overviewComponent.includes("state portals located"), "overview exposes the actual state budget discovery boundary");
 
 const prompt = read("lib/system-prompt.js");
 assert(prompt.includes("OBSERVATORY NATIONAL INDICATOR RULES"), "server prompt includes indicator interpretation rules");
