@@ -72,6 +72,14 @@ assert(routing.includes("Potential responsible institution"), "routing output av
 
 const header = read("src/components/ui/Header.jsx");
 assert(header.includes("Ask Civic Brain") && header.includes("Institutional routing"), "Brain modes have clear user-facing names");
+assert(header.includes(">NDEO</a>"), "product navigation uses the Observatory's new identity");
+assert(!header.includes("/#/departments/"), "department links use BrowserRouter paths rather than obsolete hash routes");
+const footer = read("src/components/ui/Footer.jsx");
+assert(footer.includes("Nigeria Development &amp; Evidence Observatory (NDEO)"), "footer uses the Observatory's new identity");
+assert(footer.includes("NDEO evidence methodology"), "footer links to the Observatory methodology");
+assert(footer.includes("iseyc-wordmark.svg"), "footer uses the full official ISEYC wordmark");
+const pilot = read("src/components/ui/PilotNote.jsx");
+assert(pilot.includes("not an official government source or decision-maker"), "pilot note states Civic Brain's institutional boundary");
 
 const designSystem = read("docs/DESIGN-SYSTEM.md");
 const brandSystem = read("docs/ISEYC-BRAND-SYSTEM.md");
