@@ -327,15 +327,31 @@ const nationalObservationSources = buildTrustedBriefSources({
       departments: ['software-technology', 'civic'],
       interpretation: 'Latest observed year in the series reviewed.',
       limitations: ['National average hides state and community differences.'],
+    }, {
+      id: 'fmf-q3-2026-real-gdp-growth',
+      title: 'Real GDP growth, Q3 2026',
+      value: 4.99,
+      unit: '% year-on-year',
+      referencePeriod: 'Q3 2026',
+      measurementType: 'Quarterly real GDP growth, year-on-year, as reported by the Ministry of Finance citing NBS',
+      geographicCoverage: 'Nigeria',
+      sourceId: 'fmf-economic-update-2026-12-07',
+      sourceType: 'official_source',
+      sourcePublisher: 'Federal Ministry of Finance, Nigeria',
+      sourceUrl: 'https://www.finance.gov.ng/Nigeria%20Economic%20Update_HMFCME_7%20Dec%202026.pdf',
+      departments: ['civic'],
+      interpretation: 'National output growth, not household income or distribution.',
+      limitations: ['Ministry report cites NBS; primary NBS Q3 tables were not extracted.'],
     }],
   },
 });
-assert.equal(nationalObservationSources.length, 5);
+assert.equal(nationalObservationSources.length, 6);
 assert.ok(nationalObservationSources.some((source) => source.id === 'src-observatory-national-observation:budgit-h1-2026-health-total-report' && source.sourceType === 'published_research'));
 assert.ok(nationalObservationSources.some((source) => source.id === 'src-observatory-national-observation:abia-2026-approved-budget-total' && source.sourceType === 'official_source'));
 assert.ok(nationalObservationSources.some((source) => source.id === 'src-observatory-national-observation:anambra-2026-q3-total-revenue' && source.sourceType === 'official_source'));
 assert.ok(nationalObservationSources.some((source) => source.id === 'src-observatory-national-observation:ncc-broadband-subscriptions-sep-2026' && source.sourceType === 'official_source'));
 assert.ok(nationalObservationSources.some((source) => source.id === 'src-observatory-national-observation:world-bank-nigeria-internet-use-2024' && source.sourceType === 'published_research'));
+assert.ok(nationalObservationSources.some((source) => source.id === 'src-observatory-national-observation:fmf-q3-2026-real-gdp-growth' && source.publisher === 'Federal Ministry of Finance, Nigeria' && source.sourceType === 'official_source'));
 assert.match(nationalObservationSources[0].excerpt, /621.34 ₦ billion/);
 
 const untrustedSnapshotSource = buildTrustedBriefSources({
