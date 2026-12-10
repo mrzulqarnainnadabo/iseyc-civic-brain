@@ -15,8 +15,7 @@ export default function PilotNote() {
         textAlign: "center",
       }}
     >
-      Pilot data. Not representative of Nigeria. Published records only · Not a poll. Not an
-      endorsement.
+      Civic Brain explains public information using authorized, dated sources and published community records. It is not an official government source or decision-maker. Source coverage and limitations vary; community records are not representative of Nigeria.
     </p>
   );
 }

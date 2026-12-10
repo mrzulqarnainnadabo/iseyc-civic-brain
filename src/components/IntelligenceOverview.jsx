@@ -84,6 +84,8 @@ export default function IntelligenceOverview({ onAsk, onRouting }) {
   const observations = c.communityObservations || {};
   const inec = c.officialElectoralEvidence || {};
   const indicators = c.nationalIndicators || {};
+  const nationalEvidence = c.nationalEvidence || {};
+  const budgetCoverage = nationalEvidence.stateBudgetCoverage || {};
   const snapshot = c.mandateSnapshot || {};
 
   return (
@@ -111,7 +113,7 @@ export default function IntelligenceOverview({ onAsk, onRouting }) {
         <Metric label="Published civic records" value={count(records.total)} note={records.fallback ? "Legacy feed fallback in use" : "Human-reviewed public submissions"} status={records.status}/>
         <Metric label="Community observations" value={count(observations.total)} note="Published reports · not prevalence" status={observations.status}/>
         <Metric label="INEC evidence datasets" value={count(inec.datasets?.length)} note="Official-source transcriptions" status={inec.status}/>
-        <Metric label="National indicators" value={count(indicators.count)} note="Allowlisted source catalogue" status={indicators.status}/>
+        <Metric label="Curated national evidence" value={count(nationalEvidence.observationCount)} note={nationalEvidence.checkedAt ? count(indicators.count) + " indicators · " + count(budgetCoverage.officialPortalsLocated) + "/36 state portals located · checked " + nationalEvidence.checkedAt : count(indicators.count) + " indicators · source snapshots unavailable"} status={nationalEvidence.status}/>
       </section>
 
       <section className="brain-section">

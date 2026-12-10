@@ -1,4 +1,6 @@
+import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { BRIEF_SCHEMA_VERSION, validateCivicBrief } from "../lib/civic-brief-engine.js";
 import { SERVER_SYSTEM_PROMPT, MODE_HINTS } from "../lib/system-prompt.js";
 
 const prompt = SERVER_SYSTEM_PROMPT;
@@ -39,7 +41,7 @@ for (const required of [
     console.log("OK: guardrail:", required);
   }
 }
-if (!MODE_HINTS.civic.includes("four required CIVIC BRIEF headings")) {
+if (!MODE_HINTS.civic.includes("45–90 words") || !MODE_HINTS.civic.includes("no more than 120")) {
   console.error("FAIL: civic mode does not enforce Civic Brief");
   failed++;
 }
@@ -59,4 +61,42 @@ for (const label of ["Understand a community issue", "Check national evidence", 
   } else console.log("OK: starter:", label);
 }
 if (failed) process.exit(1);
-console.log("Civic Brief acceptance checks passed.");
+const trustedSource = {
+  id: "src-cbn-october-cpi",
+  title: "CBN Monetary Policy Communique No.165",
+  publisher: "Central Bank of Nigeria",
+  sourceType: "official_source",
+  sourceUrl: "https://www.cbn.gov.ng/Out/2026/CCD/MPC%20Communique%20No%20165%20of%20November%202026.pdf",
+  referenceDate: "October 2026",
+  sourceUpdateDate: "2026-11-24",
+  geoCoverage: "Nigeria",
+  subjectCategory: "National macroeconomic evidence",
+  verificationStatus: "official_source_transcription",
+  independentVerification: false,
+};
+const validBrief = {
+  schemaVersion: BRIEF_SCHEMA_VERSION,
+  executiveSummary: "CBN reports October headline inflation of 14.06% year-on-year.",
+  whatIsHappening: "The October national rate is lower than the September rate reported in the same communiqué.",
+  geographicScope: "Nigeria national",
+  limitations: "National rate; not a state or household-specific price measure.",
+  communityReports: [],
+  officialEvidence: [{ sourceId: trustedSource.id }],
+  findings: [],
+  possibleExplanations: [],
+  institutionalResponsibilities: [],
+  publicCommitments: [],
+  verifiedImplementation: [],
+  evidenceGaps: [],
+  recommendations: [],
+  sources: [{ id: trustedSource.id }],
+};
+const validated = validateCivicBrief(validBrief, [trustedSource]);
+assert.equal(validated.ok, true, validated.errors.join(", "));
+assert.equal(validated.brief.sources[0].sourceUpdateDate, "2026-11-24");
+const overlong = validateCivicBrief({
+  ...validBrief,
+  executiveSummary: Array.from({ length: 41 }, () => "evidence").join(" "),
+}, [trustedSource]);
+assert.ok(overlong.errors.includes("too_long:executiveSummary:40_words_max"));
+console.log("Civic Brief compactness, source-date and acceptance checks passed.");

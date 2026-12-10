@@ -2,6 +2,7 @@ import { fetchPublishedCommunityRecords } from '../lib/community-record-client.j
 import { fetchPublishedCommunityObservations } from '../lib/community-observation-client.js';
 import { fetchInecEvidence } from '../lib/inec-evidence-client.js';
 import { fetchCivicIntelligence } from '../lib/civic-evidence.js';
+import { fetchNationalSnapshots } from '../lib/national-snapshot-client.js';
 
 const OBSERVATORY = 'https://iseyc-civic-intelligence-observatory.vercel.app';
 
@@ -51,6 +52,7 @@ export default async function handler(req, res) {
     fetchInecEvidence('Nigeria voter register PVC collection and Continuous Voter Registration'),
     fetchCivicIntelligence(),
     fetchIndicatorCatalog(),
+    fetchNationalSnapshots('national state budget fiscal transparency education health technology', fetch, { timeoutMs: 7000 }),
   ]);
   const value = (index) => results[index].status === 'fulfilled' ? results[index].value : null;
   const records = value(0);
@@ -58,12 +60,14 @@ export default async function handler(req, res) {
   const inec = value(2);
   const snapshot = value(3);
   const indicators = value(4);
+  const nationalEvidence = value(5);
 
   const communityReady = Boolean(records && Array.isArray(records.records));
   const observationStatus = safeStatus(observations?.status);
   const inecStatus = safeStatus(inec?.status);
   const indicatorStatus = safeStatus(indicators?.status);
   const snapshotReady = Boolean(snapshot && !snapshot.error);
+  const nationalEvidenceStatus = safeStatus(nationalEvidence?.status);
 
   res.status(200).json({
     contractVersion: '1.0.0',
@@ -101,6 +105,14 @@ export default async function handler(req, res) {
         indicators: Array.isArray(indicators?.indicators) ? indicators.indicators : [],
         note: 'Indicator catalog availability does not mean every series has a current observation.',
       },
+      nationalEvidence: {
+        status: nationalEvidenceStatus,
+        observationCount: typeof nationalEvidence?.sourceObservationCount === 'number' ? nationalEvidence.sourceObservationCount : null,
+        selectedCount: typeof nationalEvidence?.selectedCount === 'number' ? nationalEvidence.selectedCount : null,
+        checkedAt: nationalEvidence?.checkedAt || null,
+        stateBudgetCoverage: nationalEvidence?.stateBudgetCoverage || null,
+        limitations: Array.isArray(nationalEvidence?.limitations) ? nationalEvidence.limitations.slice(0, 3) : ['National evidence retrieval is unavailable.'],
+      },
       mandateSnapshot: {
         status: snapshotReady ? 'ready' : 'unavailable',
         generatedAt: snapshotReady ? snapshot.generatedAt : null,
@@ -114,6 +126,8 @@ export default async function handler(req, res) {
       'Community observations are reports, not official administrative evidence unless separately corroborated.',
       'INEC datasets are transcriptions of cited official publications, not a live INEC API.',
       'National indicators cannot establish state, LGA, ward or facility conditions.',
+      'Curated national source snapshots are dated transcriptions, not live publisher feeds.',
+      'Fiscal disclosure scores and budget execution figures do not establish service quality or completed delivery.',
       'A published demand, evidence retrieval or routing recommendation does not mean an institution was contacted or an issue was resolved.',
     ],
   });
