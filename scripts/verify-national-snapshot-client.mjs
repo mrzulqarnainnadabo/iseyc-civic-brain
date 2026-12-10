@@ -146,16 +146,47 @@ const ngfCatalogue = {
 const nbsCatalogue = {
   id: 'nbs-cpi-monthly', title: 'NBS CPI catalogue', publisher: 'National Bureau of Statistics',
   url: 'https://microdata.nigerianstat.gov.ng/index.php/catalog/154/related-materials',
-  status: 'catalogue', note: 'Catalogue only; no current CPI observation integrated.',
+  status: 'partial', note: 'October 2026 report located; original NBS tables not yet extracted. CBN separately reports October headline, core and food rates.',
   departments: ['civic'],
+};
+const nbsGdpCatalogue = {
+  id: 'nbs-gdp-quarterly', title: 'NBS GDP catalogue', publisher: 'National Bureau of Statistics',
+  url: 'https://microdata.nigerianstat.gov.ng/index.php/catalog/147/related-materials',
+  status: 'partial', note: 'Q3 2026 report listed 30 November; original NBS tables not yet extracted.',
+  departments: ['civic'],
+};
+const cbnHeadline = {
+  id: 'cbn-headline-inflation-oct-2026', title: 'Headline inflation · year-on-year',
+  value: 14.06, unit: '%', referencePeriod: 'October 2026',
+  measurementType: 'NBS headline CPI inflation reproduced in CBN MPC Communique No.165',
+  geoLevel: 'national', geographicCoverage: 'Nigeria', sourceId: 'cbn-mpc-communique-165-nov-2026',
+  sourceType: 'official_source', sourcePublisher: 'Central Bank of Nigeria · Monetary Policy Committee',
+  sourceUrl: 'https://www.cbn.gov.ng/Out/2026/CCD/MPC%20Communique%20No%20165%20of%20November%202026.pdf',
+  sourceUpdateDate: '2026-11-24', departments: ['civic','education','health','software-technology'],
+  interpretation: 'CBN reports October headline inflation of 14.06%, down from 14.63% in September.',
+  limitations: ['CBN reproduces NBS CPI data; NBS is the primary statistical publisher.', 'National year-on-year rate, not a household or local price measure.'],
+};
+const cbnCore = { ...cbnHeadline, id: 'cbn-core-inflation-oct-2026', title: 'Core inflation · year-on-year', value: 10.78, measurementType: 'NBS core CPI inflation reproduced in CBN MPC Communique No.165' };
+const cbnFood = { ...cbnHeadline, id: 'cbn-food-inflation-oct-2026', title: 'Food inflation · year-on-year', value: 19.13, measurementType: 'NBS food CPI inflation reproduced in CBN MPC Communique No.165' };
+const cbnPmi = { ...cbnHeadline, id: 'cbn-composite-pmi-oct-2026', title: 'Composite Purchasing Managers’ Index', value: 53.2, unit: 'index points', measurementType: 'CBN composite Purchasing Managers’ Index', interpretation: 'CBN reports composite PMI expansion at 53.2 index points in October 2026, compared with 53.0 in September.', limitations: ['Survey-based business-activity indicator, not a direct GDP growth rate or employment count.', 'National aggregate; it does not establish state or LGA business activity.'] };
+const cbnReserves = { ...cbnHeadline, id: 'cbn-gross-reserves-2026-11-17', title: 'Gross external reserves', value: 54.02, unit: 'US$ billion', referencePeriod: 'As of 17 November 2026', measurementType: 'CBN-reported gross external reserves stock', interpretation: 'CBN reports gross external reserves of US$54.02 billion as of 17 November 2026.', limitations: ['Dated national reserve stock; not a measure of household access to foreign exchange.', 'Do not conflate gross reserves with net reserves.'] };
+const fmfGdp = {
+  id: 'fmf-real-gdp-growth-q3-2026', title: 'Real GDP growth · year-on-year', value: 4.99, unit: '%',
+  referencePeriod: 'Q3 2026', measurementType: 'NBS real GDP growth reproduced in Federal Ministry of Finance Nigeria Economic Update',
+  geoLevel: 'national', geographicCoverage: 'Nigeria', sourceId: 'fmf-economic-update-2026-12-07',
+  sourceType: 'official_source', sourcePublisher: 'Federal Ministry of Finance, Nigeria',
+  sourceUrl: 'https://www.finance.gov.ng/Nigeria%20Economic%20Update_HMFCME_7%20Dec%202026.pdf',
+  sourceUpdateDate: '2026-12-07', departments: ['civic','education','health','software-technology'],
+  interpretation: 'The Ministry of Finance reports Q3 2026 real GDP growth of 4.99% year-on-year, attributing the figure to NBS.',
+  limitations: ['Immediate source is the Ministry of Finance update, which reproduces NBS national accounts.', 'National aggregate, not a state or LGA growth rate.', 'Year-on-year real GDP growth, not quarter-on-quarter growth or a forecast.'],
 };
 const sourceBody = {
   contractVersion: '1.0.0',
   source: 'iseyc-observatory-curated-source-snapshots-v1',
   status: 'curated',
-  checkedAt: '2026-11-12',
-  observations: [who, healthSpend, abiaBudget, kadunaSchool, anambraRevenue, agoraLagosIgr, budgitLagosIgr, nccBroadbandSubs, nccPenetration, wdiInternetUse],
-  catalogOnlySources: [ngfCatalogue, nbsCatalogue],
+  checkedAt: '2026-12-10',
+  observations: [who, healthSpend, abiaBudget, kadunaSchool, anambraRevenue, agoraLagosIgr, budgitLagosIgr, nccBroadbandSubs, nccPenetration, wdiInternetUse, cbnHeadline, cbnCore, cbnFood, cbnPmi, cbnReserves, fmfGdp],
+  catalogOnlySources: [ngfCatalogue, nbsCatalogue, nbsGdpCatalogue],
   reconciliationNotes: [
     { id: 'who-underfive-series-conflict', severity: 'high', title: 'WHO under-five mortality values are not reconciled', detail: 'Different WHO pages show materially different years and values; 59.5 is excluded.', action: 'Do not construct a trend until series are reconciled.' },
     { id: 'budgit-h1-health-total-revision', severity: 'high', title: 'BudgIT H1 2026 health expenditure totals differ across publications', detail: 'Earlier infographic reports ₦614.55bn; later detailed report reports ₦621.34bn for 34 states.', action: 'Reconcile state-level BIR extracts before treating the total as final.' },
@@ -240,9 +271,22 @@ assert.equal(internetUseResult.observations.find((item) => item.id === wdiIntern
 
 const inflationResult = await fetchNationalSnapshots('inflation CPI', mock);
 assert.equal(inflationResult.status, 'ready');
-assert.equal(inflationResult.observations.length, 0);
-assert.ok(inflationResult.catalogOnlySources.some((item) => item.id === 'nbs-cpi-monthly'));
-assert.match(formatNationalSnapshotBlock(inflationResult), /CATALOGUE ONLY \(catalogue\): NBS CPI catalogue/i);
+assert.ok(inflationResult.observations.some((item) => item.id === cbnHeadline.id && item.value === 14.06));
+assert.ok(inflationResult.observations.some((item) => item.id === cbnCore.id && item.value === 10.78));
+assert.ok(inflationResult.observations.some((item) => item.id === cbnFood.id && item.value === 19.13));
+assert.ok(inflationResult.catalogOnlySources.some((item) => item.id === 'nbs-cpi-monthly' && item.status === 'partial'));
+assert.match(formatNationalSnapshotBlock(inflationResult), /CATALOGUE ONLY \(partial\): NBS CPI catalogue/i);
+assert.match(formatNationalSnapshotBlock(inflationResult), /source published\/updated 2026-11-24/);
+const gdpResult = await fetchNationalSnapshots('GDP growth Nigeria', mock);
+assert.equal(gdpResult.status, 'ready');
+assert.ok(gdpResult.observations.some((item) => item.id === fmfGdp.id && item.value === 4.99));
+assert.ok(gdpResult.catalogOnlySources.some((item) => item.id === 'nbs-gdp-quarterly' && item.status === 'partial'));
+const pmiResult = await fetchNationalSnapshots('PMI Nigeria', mock);
+assert.equal(pmiResult.status, 'ready');
+assert.ok(pmiResult.observations.some((item) => item.id === cbnPmi.id && item.value === 53.2));
+const reservesResult = await fetchNationalSnapshots('gross external reserves Nigeria', mock);
+assert.equal(reservesResult.status, 'ready');
+assert.ok(reservesResult.observations.some((item) => item.id === cbnReserves.id && item.value === 54.02));
 
 let called = false;
 const skipped = await fetchNationalSnapshots('unrelated question', async () => { called = true; });
@@ -278,4 +322,8 @@ assert.match(promptSource, /41.21% of Nigeria's population/);
 assert.match(clientSource, /api\/evidence\/source-snapshots/);
 assert.match(clientSource, /MAX_OBSERVATIONS = 6/);
 assert.match(clientSource, /stateBudgetCoverage/);
+assert.match(clientSource, /cbn-mpc-communique-165-nov-2026/);
+assert.match(clientSource, /fmf-economic-update-2026-12-07/);
+assert.match(clientSource, /www\\.cbn\\.gov\\.ng/);
+assert.match(clientSource, /www\\.finance\\.gov\\.ng/);
 console.log('National snapshot client security, source boundaries and relevance checks passed.');
