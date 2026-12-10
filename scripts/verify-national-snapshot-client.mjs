@@ -222,6 +222,26 @@ assert.ok(healthResult.reconciliationNotes.some((note) => note.id === 'budgit-h1
 assert.match(formatNationalSnapshotBlock(healthResult), /WHO under-five mortality values are not reconciled/i);
 assert.match(requested, /api\/evidence\/source-snapshots/);
 
+const ministryGdp = {
+  id: 'fmf-q3-2026-real-gdp-growth', title: 'Real GDP growth, Q3 2026',
+  value: 4.99, unit: '% year-on-year', referencePeriod: 'Q3 2026',
+  measurementType: 'Quarterly real GDP growth, year-on-year, as reported by the Ministry of Finance citing NBS',
+  geoLevel: 'national', geographicCoverage: 'Nigeria',
+  sourceId: 'fmf-economic-update-2026-12-07', sourceType: 'official_source',
+  sourcePublisher: 'Federal Ministry of Finance, Nigeria',
+  sourceUrl: 'https://www.finance.gov.ng/Nigeria%20Economic%20Update_HMFCME_7%20Dec%202026.pdf',
+  sourceUpdateDate: '2026-12-07', departments: ['civic'],
+  interpretation: 'National output growth, not household income or distribution.',
+  limitations: ['Ministry report cites NBS; primary NBS Q3 tables were not extracted.'],
+};
+const ministryBody = { ...sourceBody, observations: [ministryGdp], catalogOnlySources: [] };
+const ministryResult = await fetchNationalSnapshots('Nigeria GDP', async () => response(ministryBody));
+assert.equal(ministryResult.status, 'ready');
+assert.equal(ministryResult.observations.length, 1);
+assert.equal(ministryResult.observations[0].sourceId, 'fmf-economic-update-2026-12-07');
+assert.match(formatNationalSnapshotBlock(ministryResult), /Federal Ministry of Finance, Nigeria/);
+
+
 const educationResult = await fetchNationalSnapshots('education school Kaduna', mock);
 assert.equal(educationResult.status, 'ready');
 assert.ok(educationResult.observations.some((item) => item.id === kadunaSchool.id));
