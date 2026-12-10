@@ -162,7 +162,7 @@ const cbnHeadline = {
   geoLevel: 'national', geographicCoverage: 'Nigeria', sourceId: 'cbn-mpc-communique-165-nov-2026',
   sourceType: 'official_source', sourcePublisher: 'Central Bank of Nigeria · Monetary Policy Committee',
   sourceUrl: 'https://www.cbn.gov.ng/Out/2026/CCD/MPC%20Communique%20No%20165%20of%20November%202026.pdf',
-  sourceUpdateDate: '2026-11-24', departments: ['civic','education','health','software-technology'],
+  sourceUpdateDate: '2026-11-24', departments: ['civic'],
   interpretation: 'CBN reports October headline inflation of 14.06%, down from 14.63% in September.',
   limitations: ['CBN reproduces NBS CPI data; NBS is the primary statistical publisher.', 'National year-on-year rate, not a household or local price measure.'],
 };
@@ -176,7 +176,7 @@ const fmfGdp = {
   geoLevel: 'national', geographicCoverage: 'Nigeria', sourceId: 'fmf-economic-update-2026-12-07',
   sourceType: 'official_source', sourcePublisher: 'Federal Ministry of Finance, Nigeria',
   sourceUrl: 'https://www.finance.gov.ng/Nigeria%20Economic%20Update_HMFCME_7%20Dec%202026.pdf',
-  sourceUpdateDate: '2026-12-07', departments: ['civic','education','health','software-technology'],
+  sourceUpdateDate: '2026-12-07', departments: ['civic'],
   interpretation: 'The Ministry of Finance reports Q3 2026 real GDP growth of 4.99% year-on-year, attributing the figure to NBS.',
   limitations: ['Immediate source is the Ministry of Finance update, which reproduces NBS national accounts.', 'National aggregate, not a state or LGA growth rate.', 'Year-on-year real GDP growth, not quarter-on-quarter growth or a forecast.'],
 };
@@ -324,6 +324,6 @@ assert.match(clientSource, /MAX_OBSERVATIONS = 6/);
 assert.match(clientSource, /stateBudgetCoverage/);
 assert.match(clientSource, /cbn-mpc-communique-165-nov-2026/);
 assert.match(clientSource, /fmf-economic-update-2026-12-07/);
-assert.match(clientSource, /www\\.cbn\\.gov\\.ng/);
-assert.match(clientSource, /www\\.finance\\.gov\\.ng/);
+assert.ok(clientSource.includes("'www.cbn.gov.ng'"));
+assert.ok(clientSource.includes("'www.finance.gov.ng'"));
 console.log('National snapshot client security, source boundaries and relevance checks passed.');
