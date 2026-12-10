@@ -43,10 +43,19 @@ assert(briefCard.includes("What remains unknown"), "structured brief exposes evi
 const api = read("api/chat.js");
 assert(api.includes("fetchObservatoryIndicators"), "chat retrieves Observatory national indicators");
 assert(api.includes("fetchObservatorySnapshots"), "chat retrieves curated national snapshots");
+assert(api.includes("fetchNationalSnapshots"), "chat retrieves the expanded Observatory source snapshot contract");
 assert(api.includes("observatoryIndicatorsBundle"), "retrieved indicator bundle is passed to source validation");
 assert(api.includes("observatoryIndicators: observatoryIndicatorsMeta"), "chat response exposes indicator provenance");
 assert(api.includes("MAX_BRIEF_OUTPUT_TOKENS = 2600"), "structured brief has a larger output budget");
 assert(api.includes("briefMode ? MAX_BRIEF_OUTPUT_TOKENS : MAX_OUTPUT_TOKENS"), "all providers receive format-specific output budget");
+
+const overviewApi = read("api/intelligence-overview.js");
+assert(overviewApi.includes("fetchNationalSnapshots"), "overview retrieves curated national source snapshots");
+assert(overviewApi.includes("nationalEvidence:"), "overview exposes source coverage and snapshot date");
+assert(overviewApi.includes("mandateSnapshot:"), "overview retains the published Civic Mandate aggregate");
+const overview = read("src/components/IntelligenceOverview.jsx");
+assert(overview.includes("Curated national evidence"), "overview presents national evidence separately from community records");
+assert(overview.includes("state portals located"), "overview exposes the actual state budget discovery boundary");
 
 const prompt = read("lib/system-prompt.js");
 assert(prompt.includes("OBSERVATORY NATIONAL INDICATOR RULES"), "server prompt includes indicator interpretation rules");
