@@ -35,16 +35,20 @@ npm run dev
 
 See `docs/DEPLOY-TOGETHER.md` (deploy Mandate + Brain in one window).
 
-Current evidence/response work: `feat/concise-observatory-evidence` (draft PR #44).
+Current evidence/response work: `feat/observatory-source-snapshot-consumer-2026-12` (draft PR #49; consolidated replacement for the overlapping PR #41 and PR #44 proposals).
 
 
 ## National evidence and concise answers
 
-Civic Brain reads two separate Observatory evidence surfaces:
+Civic Brain reads three distinct, read-only Observatory evidence surfaces:
+- `/api/evidence/indicators` for the national indicator catalogue.
 - `/api/evidence/snapshots` for the existing National Department Snapshot contract.
 - `/api/evidence/source-snapshots` for source-attributed national observations, catalogue-only research leads, reconciliation notes and state-budget source coverage.
 
-The source-observation client is read-only and uses fixed endpoint, source-ID and publisher-host allowlists. The Observatory pack contains 104 curated observations from 18 observation sources, 28 catalogue-only or partially integrated sources and 105 registered source entries. Brain selects at most six relevant observations, three catalogue leads and three relevant reconciliation notes. Catalogue entries are never treated as numeric evidence.
+The source-observation client is read-only and uses fixed endpoint, source-ID and publisher-host allowlists. The Observatory pack contains 110 curated observations from 20 observation sources, 29 catalogue-only or partially integrated sources and 107 registered source entries. The bundle was structurally reviewed on 10 December 2026; source publication/update dates vary, and this is a curated dated snapshot rather than a live publisher feed. Brain selects at most six relevant observations, three catalogue leads and three relevant reconciliation notes. Catalogue entries are never treated as numeric evidence.
+
+
+New official source transcriptions: CBN MPC Communique No.165 (24 November 2026) supplies October inflation, composite PMI and a dated reserves observation; the Federal Ministry of Finance Nigeria Economic Update (7 December 2026) supplies Q3 2026 real GDP growth of 4.99%, attributed by the Ministry to NBS. The NBS October CPI report is listed in the NBS catalogue, but the inspected NBS GDP catalogue page still lists Q1 2026 as its latest report; the Q3 2026 figure is therefore attributed to the Ministry of Finance, not represented as a direct NBS table extraction.
 
 Current source coverage is deliberately partial: 15 official state budget portals and three additional official state budget documents have been located; 18 states remain unreviewed in this discovery pass. The fiscal-transparency availability table covers all 36 states; Agora Policy's 2025 state fiscal outturn table covers 35 states (Rivers excluded); H1 2026 sector-spending comparisons cover 34 states. The FCT is tracked separately.
 
