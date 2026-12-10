@@ -219,6 +219,7 @@ assert.equal(ministryResult.status, 'ready');
 assert.equal(ministryResult.observations.length, 1);
 assert.equal(ministryResult.observations[0].sourceId, 'fmf-economic-update-2026-12-07');
 assert.match(formatNationalSnapshotBlock(ministryResult), /Federal Ministry of Finance, Nigeria/);
+assert.match(formatNationalSnapshotBlock(ministryResult), /source published\\/updated 2026-12-07/);
 assert.match(formatNationalSnapshotBlock(ministryResult), /publisher update 2026-12-07/);
 
 
