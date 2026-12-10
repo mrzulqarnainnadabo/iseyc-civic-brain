@@ -298,6 +298,16 @@ const badCoverage = { ...sourceBody, stateBudgetCoverage: { ...stateBudgetCovera
 const rejectedCoverage = await fetchNationalSnapshots('health', async () => response(badCoverage));
 assert.equal(rejectedCoverage.status, 'invalid');
 
+const missingGeoBody = { ...sourceBody, observations: [{ ...healthSpend, geographicCoverage: '' }] };
+const missingGeo = await fetchNationalSnapshots('health', async () => response(missingGeoBody));
+assert.equal(missingGeo.status, 'invalid');
+assert.equal(missingGeo.observations.length, 0);
+
+const wrongVersion = { ...sourceBody, contractVersion: '9.9.9' };
+const invalidVersion = await fetchNationalSnapshots('health', async () => response(wrongVersion));
+assert.equal(invalidVersion.status, 'invalid');
+
+
 const chatSource = fs.readFileSync('api/chat.js', 'utf8');
 const promptSource = fs.readFileSync('lib/system-prompt.js', 'utf8');
 const clientSource = fs.readFileSync('lib/national-snapshot-client.js', 'utf8');
