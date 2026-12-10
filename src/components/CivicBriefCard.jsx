@@ -5,6 +5,22 @@ function safeHref(value) {
   catch { return null; }
 }
 
+function sourceTypeLabel(source) {
+  if (source.sourceType === "official_source") return "Official source";
+  if (source.sourceType === "published_research") return "Published research";
+  if (source.sourceType === "community_observation" || source.sourceType === "community_report") return "Community report";
+  if (source.sourceType === "community_submission") return "Community submission";
+  return "Source type not stated";
+}
+
+function verificationLabel(source) {
+  if (source.verificationStatus === "official_source_transcription") return "Official report transcription";
+  if (source.verificationStatus === "published_research") return "Published research record";
+  if (source.verificationStatus === "published_community_record") return "Published community record";
+  if (source.verificationStatus === "independently_corroborated") return "Independent corroboration recorded";
+  return "Verification status not established";
+}
+
 function Pill({ children }) {
   return <span style={{ display: "inline-flex", alignItems: "center", borderRadius: 999, padding: "3px 8px", background: "var(--iseyc-surface-muted)", color: "var(--iseyc-forest)", fontSize: 10, fontWeight: 700, letterSpacing: ".03em" }}>{children}</span>;
 }
@@ -46,7 +62,7 @@ export default function CivicBriefCard({ brief }) {
             <h4 style={{ margin: "10px 0 4px", fontSize: 11, color: "var(--iseyc-forest)" }}>Recommended next steps</h4>
             <ul style={{ margin: 0, paddingLeft: 18, fontSize: 11, lineHeight: 1.55 }}>{recommendations.map((item, index) => <li key={index}>{typeof item === "string" ? item : item?.text || JSON.stringify(item)}</li>)}</ul>
             <h4 style={{ margin: "10px 0 4px", fontSize: 11, color: "var(--iseyc-forest)" }}>Source register</h4>
-            <ul style={{ margin: 0, paddingLeft: 18, fontSize: 11, lineHeight: 1.55 }}>{(brief.sources || []).map((source) => { const href = safeHref(source.sourceUrl); return <li key={source.id}>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{source.title}</a> : source.title} · {source.publisher} · {source.referenceDate || "date not stated"} · source published/updated {source.sourceUpdateDate || "date not stated"} · {source.geoCoverage || "geography not stated"}</li>; })}</ul>
+            <ul style={{ margin: 0, paddingLeft: 18, fontSize: 11, lineHeight: 1.55 }}>{(brief.sources || []).map((source) => { const href = safeHref(source.sourceUrl); return <li key={source.id}>{href ? <a href={href} target="_blank" rel="noopener noreferrer">{source.title}</a> : source.title} · {source.publisher} · {sourceTypeLabel(source)} · {verificationLabel(source)} · {source.referenceDate || "date not stated"} · source published/updated {source.sourceUpdateDate || "date not stated"} · {source.geoCoverage || "geography not stated"}</li>; })}</ul>
             <p style={{ margin: "10px 0 0", fontSize: 10, lineHeight: 1.5, color: "var(--iseyc-ink-muted)" }}>{brief.limitations}</p>
           </div>
         </details>
