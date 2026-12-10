@@ -208,7 +208,7 @@ export default async function handler(req, res) {
     status: nationalSnapshotsBundle.status,
     observations: (nationalSnapshotsBundle.observations || []).map((item) => ({
       id: item.id, title: item.title, value: item.value, unit: item.unit,
-      referencePeriod: item.referencePeriod, geography: item.geographicCoverage,
+      referencePeriod: item.referencePeriod, sourceUpdateDate: item.sourceUpdateDate || null, geography: item.geographicCoverage,
       publisher: item.sourcePublisher, sourceUrl: item.sourceUrl, sourceType: item.sourceType,
       interpretation: item.interpretation, limitations: item.limitations,
     })),
