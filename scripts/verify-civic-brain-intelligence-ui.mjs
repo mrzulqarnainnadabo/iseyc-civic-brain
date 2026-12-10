@@ -38,6 +38,8 @@ const briefCard = read("src/components/CivicBriefCard.jsx");
 assert(briefCard.includes("Draft · Human review"), "structured brief is visibly a human-review draft");
 assert(briefCard.includes("Structural validation is not independent verification"), "brief UI distinguishes validation from verification");
 assert(briefCard.includes("Source register"), "structured brief exposes source register");
+assert(briefCard.includes("sourceTypeLabel(source)"), "source register distinguishes official, research and community source types");
+assert(briefCard.includes("verificationLabel(source)"), "source register exposes verification status without implying independent verification");
 assert(briefCard.includes("What remains unknown"), "structured brief exposes evidence gaps");
 
 const api = read("api/chat.js");
