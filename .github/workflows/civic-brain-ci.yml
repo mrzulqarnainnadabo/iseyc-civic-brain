@@ -2,7 +2,7 @@ name: Civic Brain CI
 
 on:
   pull_request:
-    branches: [main]
+    branches: [main, feat/brain-ndeo-branding]
   push:
     branches: [main, feat/civic-brief-communication, feat/community-record-consumer-v1, feat/inec-national-evidence-consumer-v1, fix/provider-timeout-cancellation]
 
