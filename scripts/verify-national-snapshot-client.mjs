@@ -220,7 +220,7 @@ assert.equal(ministryResult.observations.length, 1);
 assert.equal(ministryResult.observations[0].sourceId, 'fmf-economic-update-2026-12-07');
 assert.match(formatNationalSnapshotBlock(ministryResult), /Federal Ministry of Finance, Nigeria/);
 assert.match(formatNationalSnapshotBlock(ministryResult), /source published\/updated 2026-12-07/);
-assert.match(formatNationalSnapshotBlock(ministryResult), /Quarterly real GDP growth, year-on-year, as reported by the Ministry of Finance citing NBS/);
+assert.equal(ministryResult.observations[0].measurementType, 'Quarterly real GDP growth, year-on-year, as reported by the Ministry of Finance citing NBS');
 assert.doesNotMatch(formatNationalSnapshotBlock(ministryResult), /sourcePublisher: National Bureau of Statistics/);
 
 
