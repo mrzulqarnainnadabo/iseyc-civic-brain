@@ -22,8 +22,9 @@ const headerNav = readFileSync(new URL('../src/components/ui/Header.jsx', import
 const footerNav = readFileSync(new URL('../src/components/ui/Footer.jsx', import.meta.url), 'utf8');
 const canonicalObservatory = 'https://iseyc-ndeo.vercel.app';
 for (const [label, source] of [['header', headerNav], ['footer', footerNav]]) {
-  assert(source.includes(canonicalObservatory), `${label} uses canonical Observatory hostname`);
-  assert(!source.includes('iseyc-civic-intelligence-observator.vercel.app'), `${label} excludes misspelled Observatory hostname`);
+  assert(source.includes(canonicalObservatory), `${label} uses canonical NDEO hostname`);
+  assert(!source.includes('iseyc-civic-intelligence-observator.vercel.app'), `${label} excludes misspelled NDEO hostname`);
+  assert(!source.includes('iseyc-civic-intelligence-observatory.vercel.app'), `${label} excludes retired NDEO hostname`);
   for (const department of ['education', 'health', 'software-technology', 'civic']) {
     assert(source.includes(department), `${label} links ${department} department`);
   }
