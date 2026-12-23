@@ -69,7 +69,7 @@ export default function Header({ tab, onTab }) {
         <span style={{ color: "var(--iseyc-gold)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em" }}>ISEYC systems</span>
         <a href={MANDATE_URL} target="_blank" rel="noopener noreferrer" style={{ color: "var(--iseyc-gold-soft)" }}>Mandate</a>
         <span aria-current="page" style={{ color: "#fff", fontWeight: 700 }}>Brain</span>
-        <a aria-label="Nigeria Development and Evidence Observatory" href={NDEO_URL} target="_blank" rel="noopener noreferrer" style={{ color: "var(--iseyc-gold-soft)" }}>NDEO</a>
+        <a aria-label="NDEO — Nigeria Development and Evidence Observatory" href={NDEO_URL} target="_blank" rel="noopener noreferrer" style={{ color: "var(--iseyc-gold-soft)" }}>NDEO</a>
         <span className="brain-system-nav__divider" aria-hidden="true" style={{ color: "rgba(247,243,233,.35)" }}>|</span>
         {DEPARTMENTS.map(([label, id]) => <a key={id}
           href={NDEO_URL + "/#/departments/" + id} target="_blank" rel="noopener noreferrer"
