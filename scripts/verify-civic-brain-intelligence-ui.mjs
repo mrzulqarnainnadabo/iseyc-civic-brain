@@ -42,7 +42,8 @@ assert(briefCard.includes("What remains unknown"), "structured brief exposes evi
 
 const api = read("api/chat.js");
 assert(api.includes("fetchObservatoryIndicators"), "chat retrieves Observatory national indicators");
-assert(api.includes("fetchObservatorySnapshots"), "chat retrieves curated national snapshots");
+assert(api.includes("fetchObservatoryCanonicalEvidence"), "chat retrieves canonical NDEO evidence");
+assert(!api.includes("fetchObservatorySnapshots"), "chat no longer retrieves legacy curated national snapshots");
 assert(api.includes("observatoryIndicatorsBundle"), "retrieved indicator bundle is passed to source validation");
 assert(api.includes("observatoryIndicators: observatoryIndicatorsMeta"), "chat response exposes indicator provenance");
 assert(api.includes("MAX_BRIEF_OUTPUT_TOKENS = 2600"), "structured brief has a larger output budget");
@@ -50,7 +51,10 @@ assert(api.includes("briefMode ? MAX_BRIEF_OUTPUT_TOKENS : MAX_OUTPUT_TOKENS"), 
 
 const prompt = read("lib/system-prompt.js");
 assert(prompt.includes("OBSERVATORY NATIONAL INDICATOR RULES"), "server prompt includes indicator interpretation rules");
-assert(prompt.includes("OBSERVATORY CURATED NATIONAL SNAPSHOT RULES"), "server prompt includes curated snapshot interpretation rules");
+assert(prompt.includes("NDEO CANONICAL EVIDENCE RULES"), "server prompt includes canonical NDEO evidence rules");
+assert(prompt.includes("model-generated interpretation, summaries and recommendations are not official ISEYC policy"), "server prompt separates model interpretation from official ISEYC positions");
+assert(prompt.includes("A dataset marked not_published, empty, invalid, unavailable or truncated provides no publishable values"), "server prompt withholds unpublished or unavailable values");
+assert(prompt.includes("Distinguish source-reported facts from calculations and from your own explanation"), "server prompt separates sourced facts, calculations and interpretation");
 assert(prompt.includes("ISN hub-assessment percentages are survey respondent shares"), "server prompt preserves ISN survey-sample limits");
 assert(prompt.includes("Never infer state, LGA, ward, facility, community or household values"), "national-only geography boundary is explicit");
 assert(prompt.includes("modelled"), "measurement types must be preserved");
