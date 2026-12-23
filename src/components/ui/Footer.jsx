@@ -16,8 +16,8 @@ export default function Footer() {
     }}>
       <div style={{ maxWidth: 960, margin: "0 auto" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
-          <img src="/iseyc-seal.svg" alt="Official ISEYC seal" width={46} height={46}
-            style={{ width: 46, height: 46, objectFit: "contain", flexShrink: 0, background: "#fff", borderRadius: "50%", padding: 2 }} />
+          <img src="/iseyc-wordmark.svg" alt="Initiative for Sustainable Evolution for Youth and Community — official ISEYC wordmark" width={220} height={46}
+            style={{ width: 220, height: 46, maxWidth: "min(56vw, 220px)", objectFit: "contain", flexShrink: 0 }} />
           <div>
             <p style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 14 }}>ISEYC Civic Brain</p>
             <p style={{ margin: 0, fontSize: 10, color: "var(--iseyc-gold-soft)", letterSpacing: "0.06em", textTransform: "uppercase" }}>Strictly non-partisan</p>
