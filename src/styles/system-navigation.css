@@ -1,0 +1,14 @@
+.brain-system-nav__divider {
+  display: inline;
+}
+
+.brain-system-nav__department {
+  display: inline-flex;
+}
+
+@media (max-width: 639px) {
+  .brain-system-nav__divider,
+  .brain-system-nav__department {
+    display: none !important;
+  }
+}

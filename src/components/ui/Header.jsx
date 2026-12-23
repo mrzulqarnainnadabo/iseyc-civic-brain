@@ -69,11 +69,11 @@ export default function Header({ tab, onTab }) {
         <span style={{ color: "var(--iseyc-gold)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em" }}>ISEYC systems</span>
         <a href={MANDATE_URL} target="_blank" rel="noopener noreferrer" style={{ color: "var(--iseyc-gold-soft)" }}>Mandate</a>
         <span aria-current="page" style={{ color: "#fff", fontWeight: 700 }}>Brain</span>
-        <a href={OBSERVATORY_URL} target="_blank" rel="noopener noreferrer" style={{ color: "var(--iseyc-gold-soft)" }}>Observatory</a>
-        <span aria-hidden="true" style={{ color: "rgba(247,243,233,.35)" }}>|</span>
+        <a aria-label="Nigeria Development and Evidence Observatory" href={OBSERVATORY_URL} target="_blank" rel="noopener noreferrer" style={{ color: "var(--iseyc-gold-soft)" }}>NDEO</a>
+        <span className="brain-system-nav__divider" aria-hidden="true" style={{ color: "rgba(247,243,233,.35)" }}>|</span>
         {DEPARTMENTS.map(([label, id]) => <a key={id}
           href={OBSERVATORY_URL + "/#/departments/" + id} target="_blank" rel="noopener noreferrer"
-          style={{ color: "rgba(247,243,233,.78)" }}>{label}</a>)}
+          className="brain-system-nav__department" style={{ color: "rgba(247,243,233,.78)" }}>{label}</a>)}
       </nav>
     </header>
   );
