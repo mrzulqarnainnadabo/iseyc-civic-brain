@@ -50,6 +50,7 @@ jobs:
         --include-git-root
         -r
         ./
+      upload-sarif: false
 
   osv-pull-request:
     name: New dependency vulnerability scan
@@ -64,3 +65,4 @@ jobs:
         --include-git-root
         -r
         ./
+      upload-sarif: false
