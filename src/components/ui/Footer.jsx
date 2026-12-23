@@ -34,7 +34,7 @@ export default function Footer() {
           <nav aria-label="ISEYC products" style={{ display: "flex", flexWrap: "wrap", gap: "8px 16px" }}>
             <a href={MANDATE_URL} target="_blank" rel="noopener noreferrer" style={linkStyle}>Civic Mandate Nigeria</a>
             <span aria-current="page" style={{ color: "#fff" }}>Civic Brain</span>
-            <a aria-label="NDEO" href={NDEO_URL} target="_blank" rel="noopener noreferrer" style={linkStyle}>NDEO</a>
+            <a aria-label="Nigeria Development &amp; Evidence Observatory (NDEO)" href={NDEO_URL} target="_blank" rel="noopener noreferrer" style={linkStyle}>NDEO</a>
           </nav>
         </div>
         <div style={{ marginTop: 12 }}>
