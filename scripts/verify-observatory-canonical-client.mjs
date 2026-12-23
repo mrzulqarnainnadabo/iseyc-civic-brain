@@ -230,7 +230,7 @@ assert.equal(untrusted.errorCode, "UNTRUSTED_ENDPOINT");
 assert.equal(fetched, false);
 
 // Legacy endpoints are rejected.
-const legacy = await fetchObservatoryCanonicalEvidence("food prices", async () => { fetched = true; throw new Error("must not fetch"); }, { url: "https://iseyc-civic-intelligence-observatory.vercel.app/api/evidence/snapshots" });
+const legacy = await fetchObservatoryCanonicalEvidence("food prices", async () => { fetched = true; throw new Error("must not fetch"); }, { url: "https://iseyc-ndeo.vercel.app/api/evidence/snapshots" });
 assert.equal(legacy.status, "invalid");
 assert.equal(legacy.errorCode, "UNTRUSTED_ENDPOINT");
 assert.equal(fetched, false);
