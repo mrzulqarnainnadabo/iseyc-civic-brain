@@ -13,7 +13,7 @@ permissions:
   contents: read
 
 concurrency:
-  group: security-quality-\${{ github.workflow }}-\${{ github.ref }}
+  group: security-quality-${{ github.workflow }}-${{ github.ref }}
   cancel-in-progress: true
 
 jobs:
@@ -32,13 +32,13 @@ jobs:
       - name: Scan repository history for exposed secrets
         uses: gitleaks/gitleaks-action@e0c47f4f8be36e29cdc102c57e68cb5cbf0e8d1e # v3
         env:
-          GITHUB_TOKEN: \${{ secrets.GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           GITLEAKS_ENABLE_COMMENTS: "false"
           GITLEAKS_ENABLE_UPLOAD_ARTIFACT: "true"
 
   osv-push-schedule:
     name: Dependency vulnerability scan
-    if: \${{ github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
+    if: ${{ github.event_name == 'push' || github.event_name == 'schedule' || github.event_name == 'workflow_dispatch' }}
     permissions:
       actions: read
       security-events: write
@@ -52,7 +52,7 @@ jobs:
 
   osv-pull-request:
     name: New dependency vulnerability scan
-    if: \${{ github.event_name == 'pull_request' }}
+    if: ${{ github.event_name == 'pull_request' }}
     permissions:
       actions: read
       security-events: write
