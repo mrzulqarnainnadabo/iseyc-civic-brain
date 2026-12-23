@@ -11,7 +11,7 @@ const context = await browser.newContext({
 });
 try {
   const page = await context.newPage();
-  const response = await page.goto(baseUrl, { waitUntil: "networkidle", timeout: 45_000 });
+  const response = await page.goto(baseUrl, { waitUntil: "domcontentloaded", timeout: 45_000 });
   if (!response || response.status() >= 500) throw new Error("Homepage did not load successfully: " + (response ? response.status() : "no response"));
   const title = await page.title();
   if (!title.trim()) throw new Error("Homepage has an empty document title");
