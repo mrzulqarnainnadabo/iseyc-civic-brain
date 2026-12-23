@@ -36,7 +36,7 @@
 .brain-pipeline { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:8px; }
 .brain-pipeline article { position:relative; min-height:124px; padding:16px; border:1px solid var(--iseyc-border); border-radius:8px; background:#fff; }
 .brain-pipeline article:not(:last-child):after { content:""; position:absolute; top:25px; right:-9px; width:10px; height:1px; background:#b99b60; z-index:2; }
-.brain-pipeline article>span { display:block; color:var(--iseyc-gold-text); font:700 10px var(--font-mono); }
+.brain-pipeline article>span { display:block; color:#9b7739; font:700 10px var(--font-mono); }
 .brain-pipeline strong { display:block; margin-top:13px; color:var(--iseyc-forest); font-size:13px; }
 .brain-pipeline p { margin:5px 0 0; color:var(--iseyc-ink-muted); font-size:11px; line-height:1.5; }
 .brain-lower { display:grid; grid-template-columns:minmax(0,1.45fr) minmax(250px,.8fr); gap:12px; }
