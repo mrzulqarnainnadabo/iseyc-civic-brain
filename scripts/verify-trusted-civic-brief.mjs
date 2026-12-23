@@ -288,9 +288,10 @@ import { readFileSync } from 'node:fs';
 const chatSource = readFileSync(new URL('../api/chat.js', import.meta.url), 'utf8');
 assert.ok(chatSource.includes('validateCivicBrief(parsed, trustedSources)'));
 assert.ok(chatSource.includes('buildTrustedBriefSources'));
-assert.ok(chatSource.includes('fetchObservatorySnapshots'));
-assert.ok(chatSource.includes('observatorySnapshotsBundle'));
-assert.ok(chatSource.includes('CURATED NATIONAL SOURCE SNAPSHOTS'));
+assert.ok(!chatSource.includes('fetchObservatorySnapshots'));
+assert.ok(!chatSource.includes('observatorySnapshotsBundle'));
+assert.ok(!chatSource.includes('CURATED NATIONAL SOURCE SNAPSHOTS'));
+assert.ok(chatSource.includes('fetchObservatoryCanonicalEvidence'));
 assert.ok(chatSource.includes('!briefMode || canonicalCommunityRecordsAvailable'));
 
 console.log('Trusted Civic Brief source allowlist checks passed.');
