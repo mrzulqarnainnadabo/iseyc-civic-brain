@@ -27,8 +27,8 @@ export default function Header({ tab, onTab }) {
         gap: 12, padding: "10px 14px", maxWidth: 960, width: "100%", margin: "0 auto",
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
-          <img src="/iseyc-seal.svg" alt="Official ISEYC seal" width={46} height={46}
-            style={{ width: 46, height: 46, objectFit: "contain", flexShrink: 0, background: "#fff", borderRadius: "50%", padding: 2 }} />
+          <img src="/iseyc-wordmark.svg" alt="Initiative for Sustainable Evolution for Youth and Community — official ISEYC wordmark" width={184} height={38}
+            style={{ width: 184, height: 38, maxWidth: "min(42vw, 184px)", objectFit: "contain", flexShrink: 0 }} />
           <div style={{ minWidth: 0 }}>
             <div className="display" style={{ fontSize: 16, fontWeight: 700, color: "var(--iseyc-cream)", lineHeight: 1.15 }}>Civic Brain</div>
             <div style={{ fontSize: 10, color: "rgba(247,243,233,0.72)", lineHeight: 1.3 }}>National civic intelligence workspace</div>
