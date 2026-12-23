@@ -27,8 +27,8 @@ export default function Header({ tab, onTab }) {
         gap: 12, padding: "10px 14px", maxWidth: 960, width: "100%", margin: "0 auto",
       }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, minWidth: 0 }}>
-          <img src="/iseyc-seal.svg" alt="Official ISEYC seal" width={46} height={46}
-            style={{ width: 46, height: 46, objectFit: "contain", flexShrink: 0, background: "#fff", borderRadius: "50%", padding: 2 }} />
+          <img src="/iseyc-wordmark.svg" alt="ISEYC — Initiative for Sustainable Evolution for Youth and Community" width={184} height={38}
+            style={{ width: 184, height: 38, maxWidth: "min(42vw, 184px)", objectFit: "contain", flexShrink: 0 }} />
           <div style={{ minWidth: 0 }}>
             <div className="display" style={{ fontSize: 16, fontWeight: 700, color: "var(--iseyc-cream)", lineHeight: 1.15 }}>Civic Brain</div>
             <div style={{ fontSize: 10, color: "rgba(247,243,233,0.72)", lineHeight: 1.3 }}>National civic intelligence workspace</div>
@@ -69,7 +69,7 @@ export default function Header({ tab, onTab }) {
         <span style={{ color: "var(--iseyc-gold)", fontWeight: 700, textTransform: "uppercase", letterSpacing: "0.08em" }}>ISEYC systems</span>
         <a href={MANDATE_URL} target="_blank" rel="noopener noreferrer" style={{ color: "var(--iseyc-gold-soft)" }}>Mandate</a>
         <span aria-current="page" style={{ color: "#fff", fontWeight: 700 }}>Brain</span>
-        <a aria-label="NDEO" href={NDEO_URL} target="_blank" rel="noopener noreferrer" style={{ color: "var(--iseyc-gold-soft)" }}>NDEO</a>
+        <a aria-label="Nigeria Development and Evidence Observatory" href={NDEO_URL} target="_blank" rel="noopener noreferrer" style={{ color: "var(--iseyc-gold-soft)" }}>NDEO</a>
         <span className="brain-system-nav__divider" aria-hidden="true" style={{ color: "rgba(247,243,233,.35)" }}>|</span>
         {DEPARTMENTS.map(([label, id]) => <a key={id}
           href={NDEO_URL + "/#/departments/" + id} target="_blank" rel="noopener noreferrer"

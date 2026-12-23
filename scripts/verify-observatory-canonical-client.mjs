@@ -18,7 +18,7 @@ assert.match(serverPrompt, /A dataset marked not_published, empty, invalid, unav
 assert.match(serverPrompt, /Distinguish source-reported facts from calculations and from your own explanation/i);
 assert.doesNotMatch(serverPrompt, /OBSERVATORY CURATED NATIONAL SNAPSHOT RULES/);
 
-assert.match(DEFAULT_OBSERVATORY_CANONICAL_URL, /^https:\/\/iseyc-civic-intelligence-observatory\.vercel\.app\/api\/evidence\/canonical-records$/);
+assert.match(DEFAULT_OBSERVATORY_CANONICAL_URL, /^https:\/\/iseyc-ndeo\.vercel\.app\/api\/evidence\/canonical-records$/);
 assert.deepEqual(selectCanonicalDatasets("What does rice cost in May 2026?"), ["ndeo-nbs-food-affordability-2026"]);
 assert.deepEqual(selectCanonicalDatasets("What does a healthy diet cost in Nigeria?"), ["ndeo-nbs-food-affordability-2026"]);
 assert.deepEqual(selectCanonicalDatasets("What is inflation and GDP growth?"), ["ndeo-nbs-macro-2026"]);
@@ -32,7 +32,7 @@ const summary = (id) => ({
     publisher: "National Bureau of Statistics (NBS)",
     datasetVersion: "2026-v1",
     referencePeriods: ["2026-05"],
-    canonicalRepository: "iseyc-civic-intelligence-observatory",
+    canonicalRepository: "iseyc-ndeo",
     canonicalPath: "data/indicators/test.json",
   },
   limitations: ["A canonical dataset is served here only after approval evidence is recorded."],
@@ -230,7 +230,7 @@ assert.equal(untrusted.errorCode, "UNTRUSTED_ENDPOINT");
 assert.equal(fetched, false);
 
 // Legacy endpoints are rejected.
-const legacy = await fetchObservatoryCanonicalEvidence("food prices", async () => { fetched = true; throw new Error("must not fetch"); }, { url: "https://iseyc-civic-intelligence-observatory.vercel.app/api/evidence/snapshots" });
+const legacy = await fetchObservatoryCanonicalEvidence("food prices", async () => { fetched = true; throw new Error("must not fetch"); }, { url: "https://iseyc-ndeo.vercel.app/api/evidence/snapshots" });
 assert.equal(legacy.status, "invalid");
 assert.equal(legacy.errorCode, "UNTRUSTED_ENDPOINT");
 assert.equal(fetched, false);
