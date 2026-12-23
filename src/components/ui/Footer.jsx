@@ -1,5 +1,5 @@
 const MANDATE_URL = "https://2027-street-mandate.vercel.app";
-const OBSERVATORY_URL = "https://iseyc-civic-intelligence-observatory.vercel.app";
+const NDEO_URL = "https://iseyc-ndeo.vercel.app";
 const DEPARTMENTS = [
   ["Education & Capacity Building", "education"],
   ["Health & Well-being", "health"],
@@ -16,8 +16,8 @@ export default function Footer() {
     }}>
       <div style={{ maxWidth: 960, margin: "0 auto" }}>
         <div style={{ display: "flex", alignItems: "center", gap: 10, marginBottom: 10 }}>
-          <img src="/iseyc-wordmark.svg" alt="ISEYC — Initiative for Sustainable Evolution for Youth and Community" width={190} height={40}
-            style={{ width: "min(190px, 42vw)", height: "auto", objectFit: "contain", flexShrink: 0, background: "#fff", borderRadius: 4, padding: 3 }} />
+          <img src="/iseyc-seal.svg" alt="Official ISEYC seal" width={46} height={46}
+            style={{ width: 46, height: 46, objectFit: "contain", flexShrink: 0, background: "#fff", borderRadius: "50%", padding: 2 }} />
           <div>
             <p style={{ margin: 0, fontFamily: "var(--font-display)", fontWeight: 700, fontSize: 14 }}>ISEYC Civic Brain</p>
             <p style={{ margin: 0, fontSize: 10, color: "var(--iseyc-gold-soft)", letterSpacing: "0.06em", textTransform: "uppercase" }}>Strictly non-partisan</p>
@@ -34,13 +34,13 @@ export default function Footer() {
           <nav aria-label="ISEYC products" style={{ display: "flex", flexWrap: "wrap", gap: "8px 16px" }}>
             <a href={MANDATE_URL} target="_blank" rel="noopener noreferrer" style={linkStyle}>Civic Mandate Nigeria</a>
             <span aria-current="page" style={{ color: "#fff" }}>Civic Brain</span>
-            <a aria-label="Nigeria Development and Evidence Observatory" href={OBSERVATORY_URL} target="_blank" rel="noopener noreferrer" style={linkStyle}>Nigeria Development &amp; Evidence Observatory</a>
+            <a aria-label="NDEO" href={NDEO_URL} target="_blank" rel="noopener noreferrer" style={linkStyle}>NDEO</a>
           </nav>
         </div>
         <div style={{ marginTop: 12 }}>
           <p style={{ margin: "0 0 8px", color: "var(--iseyc-gold)", fontSize: 10, fontWeight: 700, textTransform: "uppercase", letterSpacing: ".1em" }}>Institutional departments</p>
           <nav aria-label="ISEYC departments" style={{ display: "flex", flexWrap: "wrap", gap: "8px 16px" }}>
-            {DEPARTMENTS.map(([label, id]) => <a key={id} href={OBSERVATORY_URL + "/#/departments/" + id}
+            {DEPARTMENTS.map(([label, id]) => <a key={id} href={NDEO_URL + "/#/departments/" + id}
               target="_blank" rel="noopener noreferrer" style={linkStyle}>{label}</a>)}
           </nav>
         </div>
