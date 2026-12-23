@@ -1,0 +1,68 @@
+name: Browser, accessibility and performance checks
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: browser-quality-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  browser-quality:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      APP_SERVER: vite
+      BASE_URL: http://127.0.0.1:4173
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Setup Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Install locked application dependencies
+        run: npm install --no-audit --no-fund
+      - name: Build production application
+        run: npm run build
+      - name: Install temporary browser audit tools
+        run: npm install --no-save --package-lock=false playwright @axe-core/playwright @lhci/cli
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Start production server
+        run: |
+          if [ "$APP_SERVER" = "next" ]; then
+            npm run start -- --hostname 127.0.0.1 --port 4173 > /tmp/iseyc-app.log 2>&1 &
+          else
+            npm run preview -- --host 127.0.0.1 --port 4173 > /tmp/iseyc-app.log 2>&1 &
+          fi
+          for attempt in $(seq 1 30); do
+            if curl --fail --silent "$BASE_URL/" >/dev/null; then
+              echo "Application is responding."
+              exit 0
+            fi
+            sleep 2
+          done
+          cat /tmp/iseyc-app.log
+          exit 1
+      - name: Run Playwright and axe-core accessibility audit
+        run: node scripts/a11y-smoke.mjs
+      - name: Run Lighthouse CI mobile audit
+        run: npx lhci autorun
+      - name: Upload Lighthouse reports
+        if: ${{ always() }}
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: lighthouse-vite
+          path: .lighthouseci
+          if-no-files-found: ignore
+          retention-days: 5
