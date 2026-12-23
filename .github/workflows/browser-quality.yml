@@ -31,7 +31,7 @@ jobs:
         with:
           node-version: 22
       - name: Install locked application dependencies
-        run: npm ci
+        run: npm install --no-audit --no-fund
       - name: Build production application
         run: npm run build
       - name: Install temporary browser audit tools
