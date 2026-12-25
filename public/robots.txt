@@ -1,4 +1,22 @@
+# Civic Brain is a public, single-page application.
+User-agent: Googlebot
+Allow: /
+Disallow: /api/
+
+User-agent: OAI-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: Claude-SearchBot
+Allow: /
+Disallow: /api/
+
+User-agent: PerplexityBot
+Allow: /
+Disallow: /api/
+
 User-agent: *
 Allow: /
+Disallow: /api/
 
 Sitemap: https://iseyc-civic-brain.vercel.app/sitemap.xml
